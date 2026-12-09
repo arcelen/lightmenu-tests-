@@ -1,0 +1,19 @@
+import { expect, test } from "@playwright/test";
+import { QrCodePage } from '../pages/qrcode';
+
+// Both restaurants belong to the test account. Reservations are a per-restaurant
+// setting: El Sueño offers them, Vinitus is walk-in only.
+const restaurants = [
+  { slug: 'vinitus', name: 'VINITUS', takesReservations: false },
+  { slug: 'casa-castro', name: 'CASA CASTRO', takesReservations: true },
+];
+restaurants.forEach((restaurant) =>{
+test (`qr code modals can opens and generate for ${restaurant.name}` ,async ({page}) => {
+  const qr = new QrCodePage(page);
+  await qr.goto();
+  await qr.generateQrBtn(restaurant.name).click();
+  await expect(qr.textQr).toBeVisible();
+  await expect(qr.titleQr(restaurant.name)).toBeVisible();
+  await qr.closeQr.click();
+});
+});

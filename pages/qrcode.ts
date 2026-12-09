@@ -2,29 +2,40 @@ import {Page,Locator} from '@playwright/test'
 
 
 export class QrCodePage{
-    readonly genBtn: Locator;
+    
     readonly headQr: Locator;
     readonly textQr:Locator;
     readonly downQr:Locator;
     readonly tableQr:Locator;
-    readonly backQr:Locator;
+    readonly closeQr:Locator;
+    readonly skipTour:Locator;
 
+ generateQrBtn(restaurantName: string):Locator {
+        return this.page.locator('.group').filter({hasText: restaurantName}).getByRole('button', {name: 'Generate QR Code'});
+    }
 constructor(private page: Page){
-    this.genBtn= page.getByRole('button', { name: 'Générer QR Code' });
+    
     this.headQr= page.locator('.w-9.h-9.rounded-xl.bg-teal-500\\/10');
     this.textQr= page.getByRole('heading', { name: 'QR Code' });
-    this.downQr= page.getByRole('button', { name: 'Télécharger QR' });
-    this.tableQr=page.getByRole('button', { name: 'QR codes des tables Un code' });
-    this.backQr=page.getByRole('button', { name: '← Retour au QR du menu' });
+    this.downQr= page.getByRole('button', { name: 'Download QR' });
+    this.tableQr=page.getByRole('button', { name: 'Table QR Codes' });
+    this.closeQr=page.locator('.w-8.h-8.rounded-full');
+    this.skipTour = page.getByRole('button', { name: 'Skip the tour' });
 }
 
 titleQr(restaurantName: string): Locator {
-    return this.page.getByRole('paragraph').filter({ hasText: restaurantName });
+    return this.page.getByRole('paragraph').filter({hasText: new RegExp(`^${restaurantName}$`)});
 }
 
 
 async goto(){
         await this.page.goto('/dashboard');
+        try {
+    await this.skipTour.waitFor({ state: 'visible', timeout: 3000 });
+    await this.skipTour.click();
+} catch {
+
+}
     };
 
 
