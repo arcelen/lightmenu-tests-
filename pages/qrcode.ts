@@ -9,6 +9,8 @@ export class QrCodePage{
     readonly tableQr:Locator;
     readonly closeQr:Locator;
     readonly skipTour:Locator;
+    readonly addTablesHeading:Locator;
+    readonly backToMenuQr:Locator;
 
  generateQrBtn(restaurantName: string):Locator {
         return this.page.locator('.group').filter({hasText: restaurantName}).getByRole('button', {name: 'Generate QR Code'});
@@ -21,6 +23,8 @@ constructor(private page: Page){
     this.tableQr=page.getByRole('button', { name: 'Table QR Codes' });
     this.closeQr=page.locator('.w-8.h-8.rounded-full');
     this.skipTour = page.getByRole('button', { name: 'Skip the tour' });
+    this.addTablesHeading = page.getByRole('heading', {name :'Add tables'});
+    this.backToMenuQr = page.getByText('Back to Menu QR');
 }
 
 titleQr(restaurantName: string): Locator {

@@ -17,3 +17,12 @@ test (`qr code modals can opens and generate for ${restaurant.name}` ,async ({pa
   await qr.closeQr.click();
 });
 });
+
+test ('table QR codes view opens from the QR modal', async ({page}) => {
+  const qr = new QrCodePage(page);
+  await qr.goto();
+  await qr.generateQrBtn('VINITUS').click();
+  await qr.tableQr.click();
+  await expect(qr.addTablesHeading).toBeVisible();
+  await expect(qr.backToMenuQr).toBeVisible();
+})
