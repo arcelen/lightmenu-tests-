@@ -26,3 +26,14 @@ test ('table QR codes view opens from the QR modal', async ({page}) => {
   await expect(qr.addTablesHeading).toBeVisible();
   await expect(qr.backToMenuQr).toBeVisible();
 })
+
+test('clicking Download QR navigates to the generated QR image', async({page}) => {
+  const qr = new QrCodePage(page);
+  await qr.goto();
+  await qr.generateQrBtn('VINITUS').click();
+
+  await qr.downQr.click();
+  await page.waitForURL(/qrserver\.com/);
+
+  expect(page.url()).toContain('qrserver.com');
+});
