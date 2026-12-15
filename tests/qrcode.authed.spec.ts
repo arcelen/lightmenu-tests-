@@ -37,3 +37,13 @@ test('clicking Download QR navigates to the generated QR image', async({page}) =
 
   expect(page.url()).toContain('qrserver.com');
 });
+test.fail(true, 'QR modal does not close on Escape - known bug, see bug-reports/005-qr-modal-does-not-close-on-escape.md');
+test ('QR modal closes with escape key', async({page}) => {
+    const qr =new QrCodePage(page);
+    await qr.goto();
+    await qr.generateQrBtn('VINITUS').click();
+    await expect(qr.textQr).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    await expect(qr.textQr).not.toBeVisible();
+})

@@ -8,7 +8,7 @@ test('anonymous users can read menu categories, including items with no category
     expect(res.status()).toBe(200);
 
 });
-restaurants.forEach((restaurant) => {
+
 test('menu_items can be filtered to items with no category', async({request}) => {
     
     const rest= await request.get(`${SUPABASE_URL}/rest/v1/menu_items?menu_category_id=is.null`,{
@@ -19,4 +19,4 @@ test('menu_items can be filtered to items with no category', async({request}) =>
     for (const item of body) {
         expect(item.menu_category_id).toBeNull();
     }
-})});
+})
